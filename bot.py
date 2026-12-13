@@ -293,8 +293,7 @@ def menu(uid):
     media_status=(db.media_current(uid) or {}).get("status")
     label=db.setting("home_label","📢 Новости FENIX ONLINE")
     url=db.setting("home_url",CHANNEL_URL)
-    site_url=os.getenv("WEBAPP_URL","https://fenixbot-vyqo.onrender.com").rstrip("/")
-    rows=[[InlineKeyboardButton(text="🌐 Наш сайт",url=site_url)],
+    rows=[
           [InlineKeyboardButton(text=db.setting("gifts_label","🎁 Telegram-подарки"),callback_data="tgs:catalog")],
           [InlineKeyboardButton(text="🛡 FENIX VPN",url="https://t.me/fenixVPNrobot"),
            InlineKeyboardButton(text="⭐ Купить дешёвые Stars",url="https://t.me/Fenix_stars_bot")],
